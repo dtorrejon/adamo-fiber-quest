@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Adamo Fiber Quest — KEYCOM-90</title>
+  <meta name="description" content="Conecta pueblos y familias con fibra óptica usando las capas GIS de KeyCom. Juego retro 16-bit de Adamo Telecom para toda la familia.">
+  <meta name="theme-color" content="#2B2D42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="console-shell" id="console-shell">
+    <!-- Top Bezel Header -->
+    <header class="console-header">
+      <div class="brand-cluster">
+        <span class="led-dot" aria-hidden="true"></span>
+        <span class="brand-name">KEYCOM-90</span>
+        <span class="brand-tag">ADAMO GIS</span>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="btn-home" title="Menú principal" aria-label="Menú principal">🏠</button>
+        <button type="button" class="icon-btn" id="btn-sound" title="Activar o silenciar sonido" aria-label="Sonido">🔊</button>
+      </div>
+    </header>
+
+    <!-- Main Screen Viewport -->
+    <main class="console-screen" id="console-screen">
+      <!-- ==================== TITLE SCREEN ==================== -->
+      <section class="screen screen-title active" id="screen-title" aria-label="Pantalla de inicio">
+        <div class="title-hero">
+          <div class="title-keybot" id="title-keybot" aria-hidden="true"></div>
+          <div class="title-badge">DÍA DE LAS FAMILIAS · ADAMO</div>
+          <h1 class="pixel-title">ADAMO<br><span class="accent-cyan">FIBER QUEST</span></h1>
+          <p class="pixel-subtitle">Misión GIS con KeyCom</p>
+        </div>
+
+        <div class="mini-tutorial">
+          <div class="tut-item">
+            <span class="tut-icon">🔄</span>
+            <span class="tut-text"><strong>1.</strong> Toca para girar cables</span>
+          </div>
+          <div class="tut-item">
+            <span class="tut-icon">🔍</span>
+            <span class="tut-text"><strong>2.</strong> Usa las capas KeyCom</span>
+          </div>
+          <div class="tut-item">
+            <span class="tut-icon">⚡</span>
+            <span class="tut-text"><strong>3.</strong> ¡Lleva 10.000 Mb!</span>
+          </div>
+        </div>
+
+        <div class="title-actions">
+          <button type="button" class="btn-primary pulse-cta" id="btn-start">▶ ¡EMPEZAR MISIÓN!</button>
+          <div class="title-sub-actions">
+            <button type="button" class="btn-secondary" id="btn-levels">🗺️ NIVELES</button>
+            <button type="button" class="btn-secondary hidden" id="btn-infinite-home">♾️ INFINITO</button>
+            <button type="button" class="btn-secondary hidden" id="btn-carnet-home">🪪 CARNET</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== LEVEL SELECT SCREEN ==================== -->
+      <section class="screen screen-levels" id="screen-levels" aria-label="Selector de niveles">
+        <div class="levels-header">
+          <h2 class="pixel-heading">MAPA DE MISIONES</h2>
+          <div class="total-stars-pill" id="total-stars-pill">★ 0 / 18</div>
+        </div>
+        <div class="levels-grid" id="levels-grid"></div>
+        <div class="infinite-banner" id="infinite-banner">
+          <div class="infinite-info">
+            <div class="infinite-title">♾️ MODO RETO INFINITO</div>
+            <div class="infinite-desc" id="infinite-desc">Completa los 6 niveles para desbloquear tableros infinitos</div>
+          </div>
+          <button type="button" class="btn-accent" id="btn-infinite-select" disabled>🔒 BLOQUEADO</button>
+        </div>
+        <button type="button" class="btn-secondary btn-back" id="btn-levels-back">◀ VOLVER</button>
+      </section>
+
+      <!-- ==================== GAME SCREEN ==================== -->
+      <section class="screen screen-game" id="screen-game" aria-label="Tablero de juego">
+        <!-- Level Status Strip -->
+        <div class="game-topbar">
+          <div class="level-meta">
+            <span class="level-pill" id="hud-level">NIVEL 1</span>
+            <span class="level-title-text" id="hud-title">2007: ¡Nace la Fibra!</span>
+          </div>
+          <div class="hud-stats">
+            <span class="stat-chip" id="hud-speed">1.000 Mb</span>
+            <span class="stat-chip" id="hud-moves">GIROS: 0</span>
+          </div>
+        </div>
+
+        <!-- Main Play Area (Grid + Side Panel on Desktop / Stacked on Mobile) -->
+        <div class="game-layout">
+          <!-- KeyCom Layers Panel -->
+          <aside class="keycom-panel" aria-label="Capas GIS de KeyCom">
+            <div class="panel-title">CAPAS KEYCOM</div>
+            <div class="layer-toggles">
+              <button type="button" class="layer-btn active" id="toggle-map" aria-pressed="true">
+                <span class="layer-icon">🗺️</span>
+                <span class="layer-label">MAPA</span>
+                <span class="layer-led"></span>
+              </button>
+              <button type="button" class="layer-btn" id="toggle-subsoil" aria-pressed="false">
+                <span class="layer-icon">🔍</span>
+                <span class="layer-label">SUBSUELO</span>
+                <span class="layer-led"></span>
+              </button>
+              <button type="button" class="layer-btn active" id="toggle-fiber" aria-pressed="true">
+                <span class="layer-icon">⚡</span>
+                <span class="layer-label">RED FIBRA</span>
+                <span class="layer-led"></span>
+              </button>
+            </div>
+
+            <!-- Live KeyBot Mini Hint Bar (Desktop sidebar + compact mobile banner) -->
+            <div class="keybot-bar" id="keybot-bar" aria-live="polite">
+              <div class="keybot-mini-avatar" id="keybot-mini-avatar" aria-hidden="true"></div>
+              <p class="keybot-msg" id="keybot-msg">Toca los cables para girarlos y llevar luz a las casas.</p>
+            </div>
+
+            <!-- Action Buttons (Desktop inside sidebar; Mobile below board) -->
+            <div class="action-controls" id="action-controls">
+              <button type="button" class="btn-send" id="btn-send">
+                <span class="send-icon">⚡</span>
+                <span id="btn-send-text">¡ENVIAR LUZ 1.000 Mb!</span>
+              </button>
+              <div class="secondary-actions">
+                <button type="button" class="btn-tool" id="btn-hint">💡 PISTA</button>
+                <button type="button" class="btn-tool" id="btn-reset">🔄 REINICIAR</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Board Container -->
+          <div class="board-stage">
+            <div class="board-frame" id="board-frame">
+              <div class="grid-board" id="grid-board" role="grid" aria-label="Mapa de fibra óptica"></div>
+              <div class="subsoil-overlay" id="subsoil-overlay" aria-hidden="true"></div>
+              <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FINAL CARNET SCREEN ==================== -->
+      <section class="screen screen-carnet" id="screen-carnet" aria-label="Carnet oficial GIS">
+        <div class="carnet-wrap">
+          <div class="carnet-congrats">🎉 ¡MISIÓN COMPLETADA! 🎉</div>
+          <p class="carnet-sub">Personaliza tu Carnet Oficial de Experto/a GIS de Adamo</p>
+
+          <!-- Live Preview Card -->
+          <div class="id-card" id="id-card">
+            <div class="id-card-top">
+              <span class="id-brand">ADAMO · KEYCOM GIS</span>
+              <span class="id-speed" id="card-speed">10.000 Mb/s</span>
+            </div>
+            <div class="id-card-body">
+              <div class="id-avatar-box" id="card-avatar-preview"></div>
+              <div class="id-details">
+                <div class="id-label">CARNET OFICIAL</div>
+                <div class="id-name" id="card-name-preview">MINI-EXPERTO/A</div>
+                <div class="id-rank" id="card-rank-preview">Ingeniero/a de Fibra KeyCom</div>
+                <div class="id-stars" id="card-stars-preview">★ 18 / 18</div>
+              </div>
+            </div>
+            <div class="id-card-footer">
+              <span>DÍA DE LAS FAMILIAS</span>
+              <span id="card-date-preview">VERIFICADO ✓</span>
+            </div>
+          </div>
+
+          <!-- Customization Controls -->
+          <div class="carnet-form">
+            <label class="form-label" for="player-name-input">Tu nombre:</label>
+            <input type="text" id="player-name-input" class="name-input" maxlength="20" placeholder="Escribe tu nombre aquí..." autocomplete="off">
+
+            <div class="avatar-picker-label">Elige tu avatar:</div>
+            <div class="avatar-picker" id="avatar-picker" role="radiogroup" aria-label="Elegir avatar"></div>
+          </div>
+
+          <!-- Download / Share / Replay -->
+          <div class="carnet-actions">
+            <button type="button" class="btn-primary" id="btn-save-carnet">📸 GUARDAR CARNET</button>
+            <button type="button" class="btn-accent" id="btn-share-carnet">📤 COMPARTIR</button>
+          </div>
+          <div class="carnet-actions-secondary">
+            <button type="button" class="btn-secondary" id="btn-carnet-infinite">♾️ MODO INFINITO</button>
+            <button type="button" class="btn-secondary" id="btn-play-again">🔁 JUGAR OTRA VEZ</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Retro Modal Overlay (Briefing & Victory) -->
+    <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-box" id="modal-box">
+        <div class="modal-header">
+          <div class="modal-keybot" id="modal-keybot" aria-hidden="true"></div>
+          <div>
+            <div class="modal-tag" id="modal-tag">MENSAJE KEYCOM</div>
+            <h2 class="modal-title" id="modal-title">Nivel 1</h2>
+          </div>
+        </div>
+        <div class="modal-stars hidden" id="modal-stars" aria-label="Estrellas obtenidas"></div>
+        <p class="modal-text" id="modal-text"></p>
+        <div class="modal-stats hidden" id="modal-stats"></div>
+        <div class="modal-actions" id="modal-actions">
+          <button type="button" class="btn-primary" id="modal-btn-primary">¡VAMOS!</button>
+          <button type="button" class="btn-secondary hidden" id="modal-btn-secondary">NIVELES</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+    <!-- Hidden Export Canvas for Carnet PNG -->
+    <canvas id="carnet-export-canvas" width="900" height="540" class="hidden" aria-hidden="true"></canvas>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
