@@ -65,13 +65,33 @@
     return 0;
   }
 
-  // ==================== WEB AUDIO 8-BIT SYNTH ====================
+  // ==================== WEB AUDIO 8-BIT SYNTH + CHIPTUNE BGM ====================
   const Sound = (() => {
     let ctx = null;
     let enabled = true;
+    let musicEnabled = true;
+    let musicTimer = null;
+    let stepIdx = 0;
+    let duckUntil = 0;
 
-    function ensure() {
-      if (!enabled) return null;
+    // Cheerful 90s retro puzzle-adventure melody (32 eighth-note steps, C major / A minor)
+    // Frequencies in Hz (0 = rest)
+    const LEAD_SEQ = [
+      523.25, 659.25, 783.99, 659.25,  880.00, 783.99, 659.25, 0,
+      587.33, 659.25, 698.46, 587.33,  783.99, 0,      659.25, 0,
+      523.25, 659.25, 783.99, 1046.50, 987.77, 880.00, 783.99, 659.25,
+      587.33, 783.99, 659.25, 587.33,  523.25, 0,      392.00, 0
+    ];
+    const BASS_SEQ = [
+      130.81, 0, 196.00, 0,  164.81, 0, 196.00, 0,
+      146.83, 0, 174.61, 0,  196.00, 0, 146.83, 0,
+      130.81, 0, 196.00, 0,  220.00, 0, 164.81, 0,
+      174.61, 0, 196.00, 0,  130.81, 0, 196.00, 0
+    ];
+
+    function ensure(forMusic = false) {
+      if (!forMusic && !enabled) return null;
+      if (forMusic && !musicEnabled) return null;
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) ctx = new AC();
@@ -82,8 +102,8 @@
       return ctx;
     }
 
-    function tone(freq, dur, type = 'square', gainVal = 0.09, delay = 0, freqEnd = null) {
-      const c = ensure();
+    function tone(freq, dur, type = 'square', gainVal = 0.09, delay = 0, freqEnd = null, forMusic = false) {
+      const c = ensure(forMusic);
       if (!c) return;
       const now = c.currentTime + delay;
       const osc = c.createOscillator();
@@ -102,12 +122,62 @@
       osc.stop(now + dur + 0.02);
     }
 
+    function playMusicStep() {
+      if (!musicEnabled || document.hidden) return;
+      if (!ctx || ctx.state !== 'running') return;
+      const now = ctx.currentTime;
+      const volScale = now < duckUntil ? 0.25 : 1;
+      const lead = LEAD_SEQ[stepIdx % LEAD_SEQ.length];
+      const bass = BASS_SEQ[stepIdx % BASS_SEQ.length];
+      if (lead > 0) {
+        tone(lead, 0.16, 'triangle', 0.042 * volScale, 0, null, true);
+        tone(lead, 0.11, 'square', 0.012 * volScale, 0, null, true);
+      }
+      if (bass > 0) {
+        tone(bass, 0.2, 'triangle', 0.036 * volScale, 0, null, true);
+      }
+      stepIdx = (stepIdx + 1) % LEAD_SEQ.length;
+    }
+
+    function startMusic() {
+      if (!musicEnabled) return;
+      ensure(true);
+      if (!musicTimer) {
+        musicTimer = setInterval(playMusicStep, 235); // ~127 BPM cheerful chiptune
+      }
+    }
+
+    function stopMusic() {
+      if (musicTimer) {
+        clearInterval(musicTimer);
+        musicTimer = null;
+      }
+    }
+
+    function duck(seconds = 1.4) {
+      if (ctx) duckUntil = ctx.currentTime + seconds;
+    }
+
     return {
       isEnabled: () => enabled,
+      isMusicEnabled: () => musicEnabled,
+      unlockAndStartMusic() {
+        ensure(true);
+        if (musicEnabled) startMusic();
+      },
       toggle() {
         enabled = !enabled;
         if (enabled) this.blip();
         return enabled;
+      },
+      toggleMusic() {
+        musicEnabled = !musicEnabled;
+        if (musicEnabled) {
+          startMusic();
+        } else {
+          stopMusic();
+        }
+        return musicEnabled;
       },
       blip() {
         tone(520, 0.06, 'square', 0.07, 0, 680);
@@ -130,6 +200,7 @@
         tone(170, 0.18, 'sine', 0.09, 0.12, 220);
       },
       win() {
+        duck(1.6);
         const notes = [523, 659, 784, 1046, 784, 1046];
         const durs = [0.09, 0.09, 0.09, 0.18, 0.09, 0.28];
         let t = 0;
@@ -139,6 +210,7 @@
         });
       },
       grandWin() {
+        duck(2.2);
         const notes = [523, 659, 784, 1046, 988, 1046, 1318, 1568];
         let t = 0;
         notes.forEach((n, i) => {
@@ -839,7 +911,8 @@
     layers: { map: true, subsoil: false, fiber: true },
     busy: false,
     hintTile: null,
-    lastBFS: null
+    lastBFS: null,
+    customPhotoDataUrl: null
   };
 
   // ==================== DOM REFERENCES ====================
@@ -853,6 +926,7 @@
 
   const els = {
     btnHome: $('btn-home'),
+    btnMusic: $('btn-music'),
     btnSound: $('btn-sound'),
     btnStart: $('btn-start'),
     btnLevels: $('btn-levels'),
@@ -894,6 +968,9 @@
     cardSpeed: $('card-speed'),
     playerNameInput: $('player-name-input'),
     avatarPicker: $('avatar-picker'),
+    selfieFileInput: $('selfie-file-input'),
+    btnTakeSelfie: $('btn-take-selfie'),
+    btnClearSelfie: $('btn-clear-selfie'),
     btnSaveCarnet: $('btn-save-carnet'),
     btnShareCarnet: $('btn-share-carnet'),
     btnCarnetInfinite: $('btn-carnet-infinite'),
@@ -1568,10 +1645,12 @@
     AVATARS.forEach(av => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'avatar-option' + (state.save.avatar === av.id ? ' selected' : '');
+      const isSelected = !state.customPhotoDataUrl && state.save.avatar === av.id;
+      btn.className = 'avatar-option' + (isSelected ? ' selected' : '');
       btn.innerHTML = `${SVG.avatar(av.id)}<span>${av.label}</span>`;
       btn.addEventListener('click', () => {
         Sound.blip();
+        state.customPhotoDataUrl = null;
         state.save.avatar = av.id;
         writeSave(state.save);
         renderCarnetScreen();
@@ -1579,7 +1658,36 @@
       els.avatarPicker.appendChild(btn);
     });
 
+    const hasPhoto = Boolean(state.customPhotoDataUrl);
+    els.btnTakeSelfie.classList.toggle('has-photo', hasPhoto);
+    els.btnTakeSelfie.textContent = hasPhoto ? '📷 CAMBIAR SELFIE' : '📷 HACER SELFIE / FOTO';
+    els.btnClearSelfie.classList.toggle('hidden', !hasPhoto);
+
     updateCarnetPreview();
+  }
+
+  function handleSelfieFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const size = 360;
+        const off = document.createElement('canvas');
+        off.width = size;
+        off.height = size;
+        const ctx = off.getContext('2d');
+        const side = Math.min(img.width, img.height);
+        const sx = (img.width - side) / 2;
+        const sy = (img.height - side) / 2;
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+        state.customPhotoDataUrl = off.toDataURL('image/jpeg', 0.9);
+        Sound.repair();
+        renderCarnetScreen();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
   }
 
   function updateCarnetPreview() {
@@ -1588,7 +1696,14 @@
     els.cardNamePreview.textContent = name;
     els.cardRankPreview.textContent = getRankLabel(totalStars);
     els.cardStarsPreview.textContent = `★ ${totalStars} / ${LEVELS.length * 3}`;
-    els.cardAvatarPreview.innerHTML = SVG.avatar(state.save.avatar || 'keybot');
+
+    if (state.customPhotoDataUrl) {
+      els.cardAvatarPreview.classList.add('has-photo');
+      els.cardAvatarPreview.innerHTML = `<img class="carnet-photo" src="${state.customPhotoDataUrl}" alt="Foto de carnet">`;
+    } else {
+      els.cardAvatarPreview.classList.remove('has-photo');
+      els.cardAvatarPreview.innerHTML = SVG.avatar(state.save.avatar || 'keybot');
+    }
   }
 
   function renderCarnetToCanvas() {
@@ -1660,16 +1775,26 @@
       ctx.fillStyle = '#39FF14';
       ctx.fillText('ONLINE ✓', Wc - 170, Hc - 50);
 
-      // Draw SVG avatar into box
-      const svgStr = SVG.avatar(state.save.avatar || 'keybot');
+      // Draw custom selfie photo OR SVG avatar into box
       const img = new Image();
-      img.onload = () => {
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(img, 69, 163, 180, 180);
-        resolve(canvas);
-      };
-      img.onerror = () => resolve(canvas);
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+      if (state.customPhotoDataUrl) {
+        img.onload = () => {
+          ctx.imageSmoothingEnabled = true;
+          ctx.drawImage(img, 57, 151, 204, 204);
+          resolve(canvas);
+        };
+        img.onerror = () => resolve(canvas);
+        img.src = state.customPhotoDataUrl;
+      } else {
+        const svgStr = SVG.avatar(state.save.avatar || 'keybot');
+        img.onload = () => {
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(img, 69, 163, 180, 180);
+          resolve(canvas);
+        };
+        img.onerror = () => resolve(canvas);
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+      }
     });
   }
 
@@ -1709,14 +1834,30 @@
     $('title-keybot').innerHTML = SVG.keybot('happy');
     $('keybot-mini-avatar').innerHTML = SVG.keybot('happy');
 
+    // Unlock Web Audio and start cheerful 8-bit melody on first user tap/click
+    const unlockOnce = () => {
+      Sound.unlockAndStartMusic();
+      window.removeEventListener('pointerdown', unlockOnce);
+      window.removeEventListener('keydown', unlockOnce);
+    };
+    window.addEventListener('pointerdown', unlockOnce, { passive: true });
+    window.addEventListener('keydown', unlockOnce, { passive: true });
+
     els.btnHome.addEventListener('click', () => {
       Sound.blip();
       closeModal();
       showScreen('title');
     });
 
+    els.btnMusic.addEventListener('click', () => {
+      const on = Sound.toggleMusic();
+      els.btnMusic.classList.toggle('muted', !on);
+      els.btnMusic.textContent = on ? '🎵' : '🔕';
+    });
+
     els.btnSound.addEventListener('click', () => {
       const on = Sound.toggle();
+      els.btnSound.classList.toggle('muted', !on);
       els.btnSound.textContent = on ? '🔊' : '🔇';
     });
 
@@ -1776,6 +1917,23 @@
       state.save.playerName = els.playerNameInput.value;
       writeSave(state.save);
       updateCarnetPreview();
+    });
+
+    els.btnTakeSelfie.addEventListener('click', () => {
+      Sound.blip();
+      els.selfieFileInput.value = '';
+      els.selfieFileInput.click();
+    });
+
+    els.selfieFileInput.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      handleSelfieFile(file);
+    });
+
+    els.btnClearSelfie.addEventListener('click', () => {
+      Sound.blip();
+      state.customPhotoDataUrl = null;
+      renderCarnetScreen();
     });
 
     els.btnSaveCarnet.addEventListener('click', saveCarnetPNG);

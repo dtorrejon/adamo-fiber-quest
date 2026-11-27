@@ -160,6 +160,11 @@ html, body {
   border-bottom-width: 2px;
 }
 
+.icon-btn.muted {
+  opacity: 0.55;
+  filter: grayscale(0.7);
+}
+
 /* ==================== MAIN SCREEN ==================== */
 .console-screen {
   flex: 1 1 auto;
@@ -1255,6 +1260,21 @@ html, body {
   border: 2px solid var(--gold);
   border-radius: 10px;
   padding: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.id-avatar-box.has-photo {
+  padding: 0;
+}
+
+.id-avatar-box img.carnet-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .id-details {
@@ -1362,6 +1382,47 @@ html, body {
 .avatar-option svg {
   width: 44px;
   height: 44px;
+}
+
+.selfie-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.btn-selfie {
+  flex: 1;
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #2E3A63 0%, #1F2847 100%);
+  color: #FFF;
+  border: 2px solid var(--fiber-cyan);
+  border-bottom: 4px solid #0E162B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.08s ease;
+}
+
+.btn-selfie.has-photo {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 10px rgba(255, 209, 102, 0.28);
+}
+
+.btn-selfie:active {
+  transform: translateY(2px);
+}
+
+.btn-clear-selfie {
+  min-width: 46px;
+  padding: 8px 10px;
+  font-size: 0.72rem;
 }
 
 .carnet-actions,

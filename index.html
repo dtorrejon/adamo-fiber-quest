@@ -22,7 +22,8 @@
       </div>
       <div class="header-controls">
         <button type="button" class="icon-btn" id="btn-home" title="Menú principal" aria-label="Menú principal">🏠</button>
-        <button type="button" class="icon-btn" id="btn-sound" title="Activar o silenciar sonido" aria-label="Sonido">🔊</button>
+        <button type="button" class="icon-btn active-music" id="btn-music" title="Activar o silenciar música" aria-label="Música">🎵</button>
+        <button type="button" class="icon-btn" id="btn-sound" title="Activar o silenciar efectos" aria-label="Efectos de sonido">🔊</button>
       </div>
     </header>
 
@@ -178,8 +179,13 @@
             <label class="form-label" for="player-name-input">Tu nombre:</label>
             <input type="text" id="player-name-input" class="name-input" maxlength="20" placeholder="Escribe tu nombre aquí..." autocomplete="off">
 
-            <div class="avatar-picker-label">Elige tu avatar:</div>
+            <div class="avatar-picker-label">Elige avatar o hazte un selfie:</div>
             <div class="avatar-picker" id="avatar-picker" role="radiogroup" aria-label="Elegir avatar"></div>
+            <div class="selfie-row">
+              <input type="file" id="selfie-file-input" accept="image/*" capture="user" class="hidden">
+              <button type="button" class="btn-selfie" id="btn-take-selfie">📷 HACER SELFIE / FOTO</button>
+              <button type="button" class="btn-secondary btn-clear-selfie hidden" id="btn-clear-selfie" title="Quitar foto">✖</button>
+            </div>
           </div>
 
           <!-- Download / Share / Replay -->
