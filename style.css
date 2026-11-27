@@ -4,28 +4,35 @@
    ========================================================================== */
 
 :root {
-  --adamo-red: #E30613;
-  --adamo-red-dark: #A5040E;
+  /* Paleta oficial adamo.es (Pantone aprox. 1925 C, 2756 C, 3395 C, 279 C) */
+  --adamo-red: #D7244E;
+  --adamo-red-bright: #F43663;
+  --adamo-red-dark: #9B1636;
+  --adamo-green: #2DC26E;
+  --adamo-green-soft: #CDF4E1;
+  --adamo-sky: #529ED8;
   --fiber-cyan: #00F5FF;
+  --fiber-cyan-soft: #C3F8F9;
   --fiber-cyan-glow: rgba(0, 245, 255, 0.65);
   --fiber-off: #6C757D;
-  --chassis-bg: #2B2D42;
-  --chassis-light: #3D405B;
-  --chassis-dark: #1A1C2B;
-  --screen-bg: #111622;
+  --chassis-bg: #29235C;
+  --chassis-light: #3C347C;
+  --chassis-dark: #17133B;
+  --screen-bg: #120F2C;
   --grass-1: #4CAF50;
   --grass-2: #43A047;
   --grass-border: #2E7D32;
-  --gis-bg: #0D1B2A;
-  --gis-line: #1B3B5A;
+  --gis-bg: #111333;
+  --gis-line: #282D66;
   --subsoil-amber: #FFD166;
-  --subsoil-green: #39FF14;
-  --subsoil-danger: #FF4D6D;
+  --subsoil-green: #2DC26E;
+  --subsoil-danger: #F43663;
   --gold: #FFD166;
-  --text-light: #F8F9FA;
-  --text-muted: #B8C0D9;
+  --text-light: #F5F5F5;
+  --text-muted: #C4C2E2;
   --font-pixel: 'Press Start 2P', 'Courier New', monospace;
-  --font-ui: system-ui, -apple-system, 'Segoe UI', Verdana, sans-serif;
+  --font-display: 'Exo', 'Poppins', system-ui, sans-serif;
+  --font-ui: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 * {
@@ -39,7 +46,7 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: radial-gradient(circle at top, #1F2235 0%, #0E101A 100%);
+  background: radial-gradient(circle at top, #29235C 0%, #0E0B24 100%);
   color: var(--text-light);
   font-family: var(--font-ui);
   user-select: none;
@@ -92,7 +99,7 @@ html, body {
   align-items: center;
   justify-content: space-between;
   padding: 6px 12px;
-  background: linear-gradient(180deg, #353852 0%, #232538 100%);
+  background: linear-gradient(180deg, #352E72 0%, #231E50 100%);
   border-bottom: 3px solid var(--chassis-dark);
 }
 
@@ -106,8 +113,8 @@ html, body {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #39FF14;
-  box-shadow: 0 0 8px #39FF14;
+  background: var(--adamo-green);
+  box-shadow: 0 0 8px var(--adamo-green);
   animation: ledBlink 2.2s infinite ease-in-out;
 }
 
@@ -196,9 +203,11 @@ html, body {
 .btn-accent,
 .btn-send,
 .btn-tool {
-  font-family: var(--font-pixel);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.4px;
   cursor: pointer;
-  border-radius: 8px;
+  border-radius: 10px;
   min-height: 44px;
   padding: 10px 14px;
   display: inline-flex;
@@ -206,17 +215,17 @@ html, body {
   justify-content: center;
   gap: 8px;
   text-align: center;
-  line-height: 1.35;
+  line-height: 1.25;
   transition: transform 0.08s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
 .btn-primary {
-  background: var(--adamo-red);
+  background: linear-gradient(180deg, var(--adamo-red-bright) 0%, var(--adamo-red) 100%);
   color: #FFF;
-  border: 2px solid #FF4D58;
+  border: 2px solid #FF7495;
   border-bottom: 5px solid var(--adamo-red-dark);
-  font-size: 0.78rem;
-  box-shadow: 0 4px 14px rgba(227, 6, 19, 0.35);
+  font-size: 0.96rem;
+  box-shadow: 0 4px 16px rgba(215, 36, 78, 0.42);
 }
 
 .btn-primary:active,
@@ -228,19 +237,19 @@ html, body {
 }
 
 .btn-secondary {
-  background: #353954;
+  background: #362F70;
   color: #FFF;
-  border: 2px solid #52577A;
-  border-bottom: 4px solid #1C1F30;
-  font-size: 0.65rem;
+  border: 2px solid #5950A1;
+  border-bottom: 4px solid #19153D;
+  font-size: 0.82rem;
 }
 
 .btn-accent {
-  background: #00A8B5;
-  color: #06141B;
-  border: 2px solid var(--fiber-cyan);
-  border-bottom: 4px solid #006670;
-  font-size: 0.68rem;
+  background: linear-gradient(180deg, #62B0E8 0%, var(--adamo-sky) 100%);
+  color: #0D1128;
+  border: 2px solid var(--fiber-cyan-soft);
+  border-bottom: 4px solid #2D6FA3;
+  font-size: 0.84rem;
 }
 
 .btn-accent:disabled {
@@ -606,45 +615,46 @@ html, body {
 
 .layer-btn {
   min-height: 44px;
-  background: #202438;
-  border: 2px solid #41486B;
-  border-bottom: 4px solid #121523;
-  border-radius: 8px;
+  background: #221D4D;
+  border: 2px solid #48408C;
+  border-bottom: 4px solid #120F2E;
+  border-radius: 10px;
   color: var(--text-muted);
-  font-family: var(--font-pixel);
-  font-size: 0.52rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.74rem;
   padding: 6px 4px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   position: relative;
   transition: all 0.12s ease;
 }
 
 .layer-btn .layer-icon {
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .layer-btn .layer-led {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #444A64;
+  background: #4E4885;
   flex-shrink: 0;
 }
 
 .layer-btn.active {
-  background: #27324D;
-  border-color: var(--fiber-cyan);
+  background: #2F286B;
+  border-color: var(--adamo-sky);
   color: #FFF;
-  box-shadow: 0 0 10px rgba(0, 245, 255, 0.22);
+  box-shadow: 0 0 12px rgba(82, 158, 216, 0.32);
 }
 
 .layer-btn.active .layer-led {
-  background: #39FF14;
-  box-shadow: 0 0 7px #39FF14;
+  background: var(--adamo-green);
+  box-shadow: 0 0 7px var(--adamo-green);
 }
 
 #toggle-subsoil.active {
@@ -709,24 +719,25 @@ html, body {
 
 .btn-send {
   width: 100%;
-  min-height: 46px;
-  background: var(--adamo-red);
+  min-height: 48px;
+  background: linear-gradient(180deg, var(--adamo-red-bright) 0%, var(--adamo-red) 100%);
   color: #FFF;
-  border: 2px solid #FF5964;
+  border: 2px solid #FF7495;
   border-bottom: 5px solid var(--adamo-red-dark);
-  font-size: 0.72rem;
+  font-size: 0.94rem;
 }
 
 .btn-send.ready {
-  background: linear-gradient(180deg, #00C853 0%, #009624 100%);
-  border-color: #69F0AE;
-  border-bottom-color: #005B15;
+  background: linear-gradient(180deg, #39D97F 0%, var(--adamo-green) 100%);
+  color: #082315;
+  border-color: var(--adamo-green-soft);
+  border-bottom-color: #197A42;
   animation: readyPulse 1.1s infinite ease-in-out;
 }
 
 @keyframes readyPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(105, 240, 174, 0.75); transform: scale(1); }
-  50% { box-shadow: 0 0 16px 4px rgba(105, 240, 174, 0.45); transform: scale(1.015); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(45, 194, 110, 0.75); transform: scale(1); }
+  50% { box-shadow: 0 0 16px 4px rgba(45, 194, 110, 0.45); transform: scale(1.015); }
 }
 
 .secondary-actions {
@@ -737,11 +748,11 @@ html, body {
 
 .btn-tool {
   min-height: 42px;
-  background: #272B42;
-  color: #F1F5FF;
-  border: 2px solid #484E73;
-  border-bottom: 4px solid #161826;
-  font-size: 0.62rem;
+  background: #2B2460;
+  color: #F5F5F5;
+  border: 2px solid #4E4596;
+  border-bottom: 4px solid #151135;
+  font-size: 0.82rem;
 }
 
 /* Desktop / Tablet Landscape Layout */
@@ -1188,7 +1199,7 @@ html, body {
   flex: 1;
 }
 
-/* ==================== CARNET SCREEN ==================== */
+/* ==================== CARNET SCREEN (ADAMO OFFICIAL DESIGN) ==================== */
 .screen-carnet {
   padding: 14px 16px 20px;
   align-items: center;
@@ -1196,7 +1207,7 @@ html, body {
 
 .carnet-wrap {
   width: 100%;
-  max-width: 480px;
+  max-width: 490px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1204,66 +1215,85 @@ html, body {
 }
 
 .carnet-congrats {
-  font-family: var(--font-pixel);
-  font-size: clamp(0.76rem, 3vw, 1rem);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1rem, 3.8vw, 1.32rem);
   color: var(--gold);
   text-align: center;
+  letter-spacing: 0.4px;
 }
 
 .carnet-sub {
   margin: 0;
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
   text-align: center;
 }
 
 .id-card {
   width: 100%;
-  background: linear-gradient(135deg, #1E243B 0%, #121728 100%);
-  border: 3px solid var(--fiber-cyan);
-  border-radius: 14px;
+  background:
+    radial-gradient(circle at 85% 25%, rgba(82, 158, 216, 0.24), transparent 52%),
+    linear-gradient(135deg, #29235C 0%, #191542 60%, #120E30 100%);
+  border: 3px solid var(--adamo-sky);
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 10px 26px rgba(0, 245, 255, 0.18);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(82, 158, 216, 0.28);
 }
 
 .id-card-top {
-  background: var(--adamo-red);
-  padding: 8px 12px;
+  background: linear-gradient(90deg, var(--adamo-red) 0%, var(--adamo-red-bright) 100%);
+  padding: 9px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: var(--font-pixel);
-  font-size: 0.56rem;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.6px;
   color: #FFF;
 }
 
 .id-speed {
-  background: #141726;
-  color: var(--fiber-cyan);
-  padding: 3px 6px;
-  border-radius: 4px;
+  background: #17133B;
+  color: var(--fiber-cyan-soft);
+  border: 1px solid rgba(195, 248, 249, 0.45);
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  white-space: nowrap;
 }
 
 .id-card-body {
-  padding: 14px;
+  padding: 14px 16px;
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
-.id-avatar-box {
-  width: 78px;
-  height: 78px;
+.id-photo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
   flex-shrink: 0;
-  background: #0D1222;
-  border: 2px solid var(--gold);
-  border-radius: 10px;
+}
+
+.id-avatar-box {
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  background: #110E2A;
+  border: 3px solid var(--fiber-cyan);
+  border-radius: 14px;
   padding: 4px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 0 14px rgba(0, 245, 255, 0.35);
 }
 
 .id-avatar-box.has-photo {
@@ -1277,6 +1307,22 @@ html, body {
   display: block;
 }
 
+.id-barcode {
+  width: 82px;
+  height: 12px;
+  border-radius: 2px;
+  opacity: 0.75;
+  background: repeating-linear-gradient(
+    90deg,
+    #C3F8F9 0px, #C3F8F9 2px,
+    transparent 2px, transparent 4px,
+    #C3F8F9 4px, #C3F8F9 7px,
+    transparent 7px, transparent 9px,
+    #C3F8F9 9px, #C3F8F9 10px,
+    transparent 10px, transparent 13px
+  );
+}
+
 .id-details {
   min-width: 0;
   display: flex;
@@ -1284,40 +1330,57 @@ html, body {
   gap: 5px;
 }
 
-.id-label {
-  font-family: var(--font-pixel);
-  font-size: 0.5rem;
-  color: var(--text-muted);
+.id-badge-row {
+  display: flex;
+  align-items: center;
+}
+
+.id-verified {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(45, 194, 110, 0.18);
+  border: 1px solid var(--adamo-green);
+  color: var(--adamo-green-soft);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.64rem;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 20px;
 }
 
 .id-name {
-  font-family: var(--font-pixel);
-  font-size: clamp(0.75rem, 3vw, 0.96rem);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.1rem, 4.2vw, 1.45rem);
   color: #FFF;
+  line-height: 1.15;
   word-break: break-word;
 }
 
 .id-rank {
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--fiber-cyan);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--fiber-cyan-soft);
 }
 
 .id-stars {
-  font-family: var(--font-pixel);
-  font-size: 0.66rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
   color: var(--gold);
 }
 
 .id-card-footer {
-  background: #0D1120;
-  border-top: 2px solid #2A3150;
-  padding: 7px 12px;
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-pixel);
-  font-size: 0.48rem;
-  color: #93A0C2;
+  background: rgba(12, 9, 32, 0.85);
+  border-top: 2px solid rgba(82, 158, 216, 0.3);
+  padding: 8px 14px;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #D5D4F0;
 }
 
 .carnet-form {
@@ -1392,16 +1455,17 @@ html, body {
 
 .btn-selfie {
   flex: 1;
-  font-family: var(--font-pixel);
-  font-size: 0.62rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.86rem;
   min-height: 44px;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
-  background: linear-gradient(180deg, #2E3A63 0%, #1F2847 100%);
+  background: linear-gradient(180deg, #372F7A 0%, #241E54 100%);
   color: #FFF;
-  border: 2px solid var(--fiber-cyan);
-  border-bottom: 4px solid #0E162B;
+  border: 2px solid var(--adamo-sky);
+  border-bottom: 4px solid #130F33;
   display: inline-flex;
   align-items: center;
   justify-content: center;

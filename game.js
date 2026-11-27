@@ -232,16 +232,16 @@
       return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
         <rect x="29" y="2" width="6" height="8" fill="#00F5FF"/>
         <rect x="26" y="0" width="12" height="4" fill="#FFD166"/>
-        <rect x="14" y="10" width="36" height="10" fill="#E30613"/>
-        <rect x="10" y="18" width="44" height="5" fill="#A5040E"/>
-        <rect x="16" y="23" width="32" height="26" fill="#DCE3F9"/>
-        <rect x="20" y="27" width="24" height="19" fill="#182038"/>
+        <rect x="14" y="10" width="36" height="10" fill="#D7244E"/>
+        <rect x="10" y="18" width="44" height="5" fill="#9B1636"/>
+        <rect x="16" y="23" width="32" height="26" fill="#F5F5F5"/>
+        <rect x="20" y="27" width="24" height="19" fill="#29235C"/>
         <rect x="23" y="31" width="6" height="6" fill="#00F5FF"/>
         <rect x="35" y="31" width="6" height="6" fill="#00F5FF"/>
         ${mouth}
-        <rect x="10" y="30" width="6" height="12" fill="#8D99AE"/>
-        <rect x="48" y="30" width="6" height="12" fill="#8D99AE"/>
-        <rect x="20" y="49" width="24" height="11" fill="#E30613"/>
+        <rect x="10" y="30" width="6" height="12" fill="#529ED8"/>
+        <rect x="48" y="30" width="6" height="12" fill="#529ED8"/>
+        <rect x="20" y="49" width="24" height="11" fill="#D7244E"/>
         <rect x="26" y="52" width="12" height="5" fill="#FFD166"/>
       </svg>`;
     },
@@ -326,23 +326,23 @@
       return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
         <rect x="29" y="4" width="6" height="10" fill="#CFD8DC"/>
         <rect x="24" y="2" width="16" height="4" fill="#00F5FF"/>
-        <rect x="10" y="14" width="44" height="40" fill="#E30613"/>
+        <rect x="10" y="14" width="44" height="40" fill="#D7244E"/>
         <rect x="14" y="18" width="36" height="10" fill="#FFFFFF"/>
-        <rect x="18" y="21" width="28" height="4" fill="#E30613"/>
-        <rect x="16" y="33" width="10" height="10" fill="#00F5FF"/>
-        <rect x="38" y="33" width="10" height="10" fill="#00F5FF"/>
-        <rect x="28" y="38" width="8" height="16" fill="#2B2D42"/>
-        <rect x="8" y="54" width="48" height="6" fill="#2B2D42"/>
+        <rect x="18" y="21" width="28" height="4" fill="#D7244E"/>
+        <rect x="16" y="33" width="10" height="10" fill="#C3F8F9"/>
+        <rect x="38" y="33" width="10" height="10" fill="#C3F8F9"/>
+        <rect x="28" y="38" width="8" height="16" fill="#29235C"/>
+        <rect x="8" y="54" width="48" height="6" fill="#29235C"/>
       </svg>`;
     },
 
     cto() {
       return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
         <rect x="14" y="12" width="36" height="40" fill="#FFD166"/>
-        <rect x="18" y="16" width="28" height="32" fill="#2B2D42"/>
-        <rect x="22" y="20" width="20" height="8" fill="#E30613"/>
+        <rect x="18" y="16" width="28" height="32" fill="#29235C"/>
+        <rect x="22" y="20" width="20" height="8" fill="#D7244E"/>
         <rect x="24" y="32" width="6" height="6" fill="#00F5FF"/>
-        <rect x="34" y="32" width="6" height="6" fill="#39FF14"/>
+        <rect x="34" y="32" width="6" height="6" fill="#2DC26E"/>
         <rect x="22" y="41" width="20" height="4" fill="#FFD166"/>
       </svg>`;
     },
@@ -1598,7 +1598,7 @@
     canvas.width = rect.width;
     canvas.height = rect.height;
     const ctx = canvas.getContext('2d');
-    const colors = ['#E30613', '#00F5FF', '#FFD166', '#39FF14', '#FFFFFF'];
+    const colors = ['#D7244E', '#F43663', '#00F5FF', '#2DC26E', '#529ED8', '#FFD166', '#FFFFFF'];
     const parts = Array.from({ length: 75 }, () => ({
       x: Math.random() * canvas.width,
       y: -10 - Math.random() * 80,
@@ -1633,9 +1633,9 @@
   ];
 
   function getRankLabel(totalStars) {
-    if (totalStars >= 16) return 'Maestro/a Fibra 10 Gb';
-    if (totalStars >= 11) return 'Ingeniero/a de Fibra KeyCom';
-    return 'Mini-Experto/a GIS de Adamo';
+    if (totalStars >= 16) return 'Leyenda 10.000 Mb';
+    if (totalStars >= 11) return 'Crack de KeyCom';
+    return 'Aprendiz de la Luz';
   }
 
   function renderCarnetScreen() {
@@ -1691,11 +1691,11 @@
   }
 
   function updateCarnetPreview() {
-    const name = (els.playerNameInput.value.trim() || 'MINI-EXPERTO/A').toUpperCase();
+    const name = (els.playerNameInput.value.trim() || 'TU NOMBRE').toUpperCase();
     const totalStars = getTotalStars();
     els.cardNamePreview.textContent = name;
     els.cardRankPreview.textContent = getRankLabel(totalStars);
-    els.cardStarsPreview.textContent = `★ ${totalStars} / ${LEVELS.length * 3}`;
+    els.cardStarsPreview.textContent = `★ ${totalStars} / ${LEVELS.length * 3} · KEYCOM GIS`;
 
     if (state.customPhotoDataUrl) {
       els.cardAvatarPreview.classList.add('has-photo');
@@ -1712,75 +1712,107 @@
       const ctx = canvas.getContext('2d');
       const Wc = canvas.width;
       const Hc = canvas.height;
-      const name = (els.playerNameInput.value.trim() || 'MINI-EXPERTO/A').toUpperCase();
+      const name = (els.playerNameInput.value.trim() || 'EQUIPO ADAMO').toUpperCase();
       const totalStars = getTotalStars();
       const rank = getRankLabel(totalStars);
 
-      // Background
+      // Background: Official Adamo Indigo Gradient
       const grad = ctx.createLinearGradient(0, 0, Wc, Hc);
-      grad.addColorStop(0, '#1E243B');
-      grad.addColorStop(1, '#101526');
+      grad.addColorStop(0, '#29235C');
+      grad.addColorStop(0.65, '#191542');
+      grad.addColorStop(1, '#120E30');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, Wc, Hc);
 
-      // Outer Cyan Frame
+      // Subtle sky-blue glow top-right
+      const glow = ctx.createRadialGradient(Wc * 0.85, Hc * 0.28, 20, Wc * 0.85, Hc * 0.28, 320);
+      glow.addColorStop(0, 'rgba(82, 158, 216, 0.28)');
+      glow.addColorStop(1, 'rgba(82, 158, 216, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, Wc, Hc);
+
+      // Outer Sky-Blue Frame
+      ctx.strokeStyle = '#529ED8';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(16, 16, Wc - 32, Hc - 32);
+
+      // Top Official Adamo Magenta Banner
+      const topGrad = ctx.createLinearGradient(22, 0, Wc - 22, 0);
+      topGrad.addColorStop(0, '#D7244E');
+      topGrad.addColorStop(1, '#F43663');
+      ctx.fillStyle = topGrad;
+      ctx.fillRect(21, 21, Wc - 42, 82);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 24px "Exo", "Poppins", system-ui, sans-serif';
+      ctx.fillText('CARNET OFICIAL · EQUIPO FIBRA ADAMO', 48, 71);
+
+      // Speed Pill (10.000 Mb)
+      ctx.fillStyle = '#17133B';
+      ctx.fillRect(Wc - 226, 39, 178, 46);
+      ctx.strokeStyle = '#C3F8F9';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(Wc - 226, 39, 178, 46);
+      ctx.fillStyle = '#C3F8F9';
+      ctx.font = '800 22px "Exo", system-ui, sans-serif';
+      ctx.fillText('10.000 Mb', Wc - 196, 70);
+
+      // Photo/Avatar Box with Cyan Glow Border
+      ctx.fillStyle = '#110E2A';
+      ctx.fillRect(54, 140, 210, 210);
       ctx.strokeStyle = '#00F5FF';
-      ctx.lineWidth = 12;
-      ctx.strokeRect(18, 18, Wc - 36, Hc - 36);
+      ctx.lineWidth = 7;
+      ctx.strokeRect(54, 140, 210, 210);
 
-      // Top Adamo Red Banner
-      ctx.fillStyle = '#E30613';
-      ctx.fillRect(24, 24, Wc - 48, 86);
+      // Retro Barcode under photo
+      const bars = [4, 2, 6, 3, 2, 5, 3, 2, 7, 3, 4, 2, 6, 2, 3, 5, 2, 4, 6, 2, 3, 4];
+      let bx = 56;
+      ctx.fillStyle = 'rgba(195, 248, 249, 0.78)';
+      bars.forEach((bw, idx) => {
+        if (idx % 2 === 0) ctx.fillRect(bx, 366, bw * 2.4, 22);
+        bx += bw * 2.4 + 3;
+      });
+
+      // Verified Adamo Green Seal Pill
+      ctx.fillStyle = 'rgba(45, 194, 110, 0.22)';
+      ctx.fillRect(302, 142, 248, 38);
+      ctx.strokeStyle = '#2DC26E';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(302, 142, 248, 38);
+      ctx.fillStyle = '#CDF4E1';
+      ctx.font = '800 18px "Exo", system-ui, sans-serif';
+      ctx.fillText('VERIFICADO ADAMO ✓', 322, 168);
+
+      // Player Name
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 28px "Courier New", monospace';
-      ctx.fillText('ADAMO TELECOM · KEYCOM GIS', 50, 77);
+      ctx.font = '800 46px "Exo", "Poppins", system-ui, sans-serif';
+      ctx.fillText(name.slice(0, 18), 302, 240);
 
-      // Speed Pill
-      ctx.fillStyle = '#121626';
-      ctx.fillRect(Wc - 270, 42, 220, 50);
-      ctx.fillStyle = '#00F5FF';
-      ctx.font = 'bold 24px "Courier New", monospace';
-      ctx.fillText('10.000 Mb/s', Wc - 245, 76);
+      // Fun Rank
+      ctx.fillStyle = '#C3F8F9';
+      ctx.font = '700 30px "Poppins", system-ui, sans-serif';
+      ctx.fillText(rank, 302, 294);
 
-      // Avatar Box
-      ctx.fillStyle = '#0D1222';
-      ctx.fillRect(54, 148, 210, 210);
-      ctx.strokeStyle = '#FFD166';
-      ctx.lineWidth = 6;
-      ctx.strokeRect(54, 148, 210, 210);
-
-      // Text details
-      ctx.fillStyle = '#B8C0D9';
-      ctx.font = 'bold 20px "Courier New", monospace';
-      ctx.fillText('CARNET OFICIAL DE EXPERTO/A GIS', 298, 186);
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 42px system-ui, sans-serif';
-      ctx.fillText(name.slice(0, 18), 298, 246);
-
-      ctx.fillStyle = '#00F5FF';
-      ctx.font = 'bold 28px system-ui, sans-serif';
-      ctx.fillText(rank, 298, 296);
-
+      // Stars + KeyCom GIS
       ctx.fillStyle = '#FFD166';
-      ctx.font = 'bold 30px "Courier New", monospace';
-      ctx.fillText(`★ ${totalStars} / ${LEVELS.length * 3} ESTRELLAS`, 298, 348);
+      ctx.font = '800 26px "Exo", system-ui, sans-serif';
+      ctx.fillText(`★ ${totalStars} / ${LEVELS.length * 3} ESTRELLAS · KEYCOM GIS`, 302, 348);
 
-      // Footer
-      ctx.fillStyle = '#0B0F1C';
-      ctx.fillRect(24, Hc - 92, Wc - 48, 68);
-      ctx.fillStyle = '#93A0C2';
-      ctx.font = 'bold 20px "Courier New", monospace';
-      ctx.fillText('ADAMO FIBER QUEST · DÍA DE LAS FAMILIAS', 50, Hc - 50);
-      ctx.fillStyle = '#39FF14';
-      ctx.fillText('ONLINE ✓', Wc - 170, Hc - 50);
+      // Footer Tagline
+      ctx.fillStyle = 'rgba(12, 9, 32, 0.88)';
+      ctx.fillRect(21, Hc - 84, Wc - 42, 63);
+      ctx.fillStyle = '#D5D4F0';
+      ctx.font = '600 21px "Poppins", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Conectando pueblos y familias a la velocidad de la luz', Wc / 2, Hc - 44);
+      ctx.textAlign = 'left';
 
       // Draw custom selfie photo OR SVG avatar into box
       const img = new Image();
       if (state.customPhotoDataUrl) {
         img.onload = () => {
           ctx.imageSmoothingEnabled = true;
-          ctx.drawImage(img, 57, 151, 204, 204);
+          ctx.drawImage(img, 58, 144, 202, 202);
           resolve(canvas);
         };
         img.onerror = () => resolve(canvas);
@@ -1789,7 +1821,7 @@
         const svgStr = SVG.avatar(state.save.avatar || 'keybot');
         img.onload = () => {
           ctx.imageSmoothingEnabled = false;
-          ctx.drawImage(img, 69, 163, 180, 180);
+          ctx.drawImage(img, 69, 155, 180, 180);
           resolve(canvas);
         };
         img.onerror = () => resolve(canvas);
